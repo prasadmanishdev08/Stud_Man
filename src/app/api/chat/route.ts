@@ -6,14 +6,14 @@ export const maxDuration = 30;
 
 export async function POST(req: Request) {
   try {
-      const { messages } = await req.json();
+    const { messages } = await req.json();
 
-      // 1. Fetch "Brain" State
-      let systemContext = '';
-      try {
-          const state = await getGlobalState();
-          
-          systemContext = `
+    // 1. Fetch "Brain" State
+    let systemContext = '';
+    try {
+      const state = await getGlobalState();
+
+      systemContext = `
           You are StudMan, an elite AI Career Mentor for a student.
           
           CURRENT STUDENT STATE:
@@ -35,25 +35,25 @@ export async function POST(req: Request) {
           - If they have low apps in Year 4, tell them to apply.
           - Do not be generic. Be their strategic partner.
           `;
-      } catch (e) {
-          console.error("Failed to fetch state for AI context", e);
-          systemContext = "You are StudMan. The system context could not be loaded, so ask the user for details.";
-      }
+    } catch (e) {
+      console.error("Failed to fetch state for AI context", e);
+      systemContext = "You are StudMan. The system context could not be loaded, so ask the user for details.";
+    }
 
-      // 2. Generate Text (Blocking) instead of Stream
-      // Using 'gemini-2.5-flash' as seen in user's API capability list
-      const result = await generateText({
-        model: google('gemini-2.5-flash'),
-        messages,
-        system: systemContext,
-      });
+    // 2. Generate Text (Blocking) instead of Stream
+    // Using 'gemini-2.0-flash' for optimal speed and reliability
+    const result = await generateText({
+      model: google('gemini-2.0-flash'),
+      messages,
+      system: systemContext,
+    });
 
-      return Response.json({ text: result.text });
+    return Response.json({ text: result.text });
 
   } catch (error: any) {
-     console.error("AI Generation Error:", error);
-     return Response.json({ 
-         text: `System Error: ${error.message || 'Unknown Error'}. Check server logs.` 
-     }, { status: 500 });
+    console.error("AI Generation Error:", error);
+    return Response.json({
+      text: `System Error: ${error.message || 'Unknown Error'}. Check server logs.`
+    }, { status: 500 });
   }
 }

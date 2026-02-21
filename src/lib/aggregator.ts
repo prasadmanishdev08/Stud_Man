@@ -10,7 +10,10 @@ export type GlobalState = {
     applications: number
     skills_count: number
     incomplete_courses: number
-    upcoming_exam: any | null // Closest upcoming exam
+    upcoming_exam: any | null
+    hustle_heat: number
+    flames: number
+    todos_total: number
   }
 }
 
@@ -19,7 +22,7 @@ export async function getGlobalState(): Promise<GlobalState> {
   const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) {
-      throw new Error('Unauthorized')
+    throw new Error('Unauthorized')
   }
 
   // Parallel data fetching for speed
@@ -31,7 +34,8 @@ export async function getGlobalState(): Promise<GlobalState> {
     jobsRes,
     skillsRes,
     coursesRes,
-    nextExamRes
+    nextExamRes,
+    totalTodosRes
   ] = await Promise.all([
     supabase.from('profiles').select('*').eq('id', user.id).single(),
     supabase.from('student_context').select('*').eq('user_id', user.id).single(),
@@ -41,10 +45,22 @@ export async function getGlobalState(): Promise<GlobalState> {
     supabase.from('skills').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
     supabase.from('courses').select('id', { count: 'exact', head: true }).eq('user_id', user.id).eq('status', 'Enrolled'),
     // Fetch nearest future exam
-    supabase.from('exams').select('*').eq('user_id', user.id).gt('date', new Date().toISOString()).order('date', { ascending: true }).limit(1).single()
+    supabase.from('exams').select('*').eq('user_id', user.id).gt('date', new Date().toISOString()).order('date', { ascending: true }).limit(1).single(),
+    supabase.from('todos').select('id', { count: 'exact', head: true }).eq('user_id', user.id)
   ])
 
-  // Graceful fallback if tables don't exist yet or errors occur
+  // Streak update logic - run once per session load
+  try {
+    await supabase.rpc('update_hustle_streak', { user_uuid: user.id })
+    // Re-fetch profile to get updated streak/last_login
+    const { data: updatedProfile } = await supabase.from('profiles').select('*').eq('id', user.id).single()
+    if (updatedProfile) {
+      profileRes.data = updatedProfile
+    }
+  } catch (err) {
+    console.error('Streak update failed:', err)
+  }
+
   return {
     user,
     profile: profileRes.data,
@@ -55,7 +71,10 @@ export async function getGlobalState(): Promise<GlobalState> {
       applications: jobsRes.count || 0,
       skills_count: skillsRes.count || 0,
       incomplete_courses: coursesRes.count || 0,
-      upcoming_exam: nextExamRes.data || null
+      upcoming_exam: nextExamRes.data || null,
+      hustle_heat: profileRes.data?.hustle_heat || 0,
+      flames: profileRes.data?.flames || 0,
+      todos_total: totalTodosRes.count || 0
     }
   }
 }

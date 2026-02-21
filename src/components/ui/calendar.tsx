@@ -145,7 +145,7 @@ function Calendar({
         Chevron: ({ className, orientation, ...props }) => {
           if (orientation === "left") {
             return (
-              <ChevronLeftIcon className={cn("size-4", className)} {...props} />
+              <ChevronLeftIcon className={cn("size-4", className)} suppressHydrationWarning {...props} />
             )
           }
 
@@ -153,6 +153,7 @@ function Calendar({
             return (
               <ChevronRightIcon
                 className={cn("size-4", className)}
+                suppressHydrationWarning
                 {...props}
               />
             )

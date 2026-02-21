@@ -13,6 +13,7 @@ import {
   Calendar,
   Mail,
   Share2,
+  ScanSearch,
 } from "lucide-react"
 
 import {
@@ -79,6 +80,11 @@ export function AppSidebar({ user }: { user: any }) {
       url: "/dashboard/mail",
       icon: Mail,
     },
+    {
+      title: "C_Vibe",
+      url: "/dashboard/cvibe",
+      icon: ScanSearch,
+    },
   ]
 
   const navSecondary = [
@@ -95,20 +101,20 @@ export function AppSidebar({ user }: { user: any }) {
   ]
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" suppressHydrationWarning>
       <SidebarHeader>
         <div className="flex items-center justify-between gap-2 px-2 py-1">
           <div className="flex items-center gap-2">
             <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <Command className="size-4" />
+              <Command className="size-4" suppressHydrationWarning />
             </div>
             <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
-                <span className="truncate font-bold font-funky text-xl tracking-tight bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">StudMan</span>
-                <span className="truncate text-xs text-muted-foreground font-medium uppercase tracking-wider">AI Manager</span>
+              <span className="truncate font-bold font-funky text-xl tracking-tight bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">StudMan</span>
+              <span className="truncate text-xs text-muted-foreground font-medium uppercase tracking-wider">AI Manager</span>
             </div>
           </div>
           <div className="group-data-[collapsible=icon]:hidden">
-             <ModeToggle />
+            <ModeToggle />
           </div>
         </div>
       </SidebarHeader>
@@ -118,14 +124,14 @@ export function AppSidebar({ user }: { user: any }) {
           <SidebarGroupContent>
             <SidebarMenu className="gap-2">
               {navMain.map((item) => {
-                 const isActive = pathname === item.url || (item.url !== '/dashboard' && pathname.startsWith(item.url))
-                 return (
-                    <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton 
-                        asChild 
-                        isActive={isActive} 
-                        tooltip={item.title}
-                        className={`
+                const isActive = pathname === item.url || (item.url !== '/dashboard' && pathname.startsWith(item.url))
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive}
+                      tooltip={item.title}
+                      className={`
                             h-12 px-4 transition-all duration-300 font-funky tracking-wide
                             hover:scale-105 hover:bg-white/5
                             data-[active=true]:bg-gradient-to-r data-[active=true]:from-electric-blue/20 data-[active=true]:to-transparent 
@@ -133,13 +139,13 @@ export function AppSidebar({ user }: { user: any }) {
                             data-[active=true]:shadow-[0_0_20px_rgba(68,162,218,0.1)]
                         `}
                     >
-                        <Link href={item.url} className="flex items-center gap-3">
-                        <item.icon className={`!w-5 !h-5 transition-transform duration-300 ${isActive ? 'scale-110' : 'opacity-70 group-hover:opacity-100'}`} />
+                      <Link href={item.url} className="flex items-center gap-3">
+                        <item.icon suppressHydrationWarning className={`!w-5 !h-5 transition-transform duration-300 ${isActive ? 'scale-110' : 'opacity-70 group-hover:opacity-100'}`} />
                         <span className="text-base font-medium">{item.title}</span>
-                        </Link>
+                      </Link>
                     </SidebarMenuButton>
-                    </SidebarMenuItem>
-                 )
+                  </SidebarMenuItem>
+                )
               })}
             </SidebarMenu>
           </SidebarGroupContent>
@@ -151,7 +157,7 @@ export function AppSidebar({ user }: { user: any }) {
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild size="sm">
                     <a href={item.url}>
-                      <item.icon />
+                      <item.icon suppressHydrationWarning />
                       <span>{item.title}</span>
                     </a>
                   </SidebarMenuButton>
@@ -162,7 +168,7 @@ export function AppSidebar({ user }: { user: any }) {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-         <NavUser user={user} />
+        <NavUser user={user} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

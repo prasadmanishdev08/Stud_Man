@@ -11,7 +11,7 @@
   - [ ] Set up Project Structure (Components, Lib, server actions) <!-- id: 5 -->
 - [ ] **Phase 3: Core Infrastruc
 ture**
-  - [ ] Implement Authentication (Supabase/NextAuth) <!-- id: 6 -->
+  - [/] Implement Authentication (Supabase/NextAuth) <!-- id: 6 -->
   - [ ] Set up Database Connection & ORM <!-- id: 7 -->
   - [ ] Create Base Layout (Navigation, Sidebar, Responsive Shell) <!-- id: 8 -->
 - [ ] **Phase 4: Core Modules**

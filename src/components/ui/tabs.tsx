@@ -51,6 +51,7 @@ function TabsList({
       data-slot="tabs-list"
       data-variant={variant}
       className={cn(tabsListVariants({ variant }), className)}
+      suppressHydrationWarning
       {...props}
     />
   )
