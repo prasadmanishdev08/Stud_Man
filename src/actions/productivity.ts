@@ -12,7 +12,7 @@ export async function getTodos() {
         .from('todos')
         .select('*')
         .eq('user_id', user.id)
-        .order('completed', { ascending: true }) // uncompleted first
+        .order('is_completed', { ascending: true }) // uncompleted first
         .order('created_at', { ascending: false })
 
     if (error) {
@@ -39,6 +39,13 @@ export async function createTodo(formData: FormData) {
     })
 
     if (error) return { error: error.message }
+
+    // Add +5 Hustle Heat for creating a task
+    const { data: profile } = await supabase.from('profiles').select('hustle_heat').eq('id', user.id).single()
+    if (profile) {
+        await supabase.from('profiles').update({ hustle_heat: (profile.hustle_heat || 0) + 5 }).eq('id', user.id)
+    }
+
     revalidatePath('/dashboard')
     revalidatePath('/dashboard/tasks')
     return { success: true }
@@ -46,12 +53,25 @@ export async function createTodo(formData: FormData) {
 
 export async function toggleTodo(id: string, completed: boolean) {
     const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return { error: 'Unauthorized' }
+
     const { error } = await supabase
         .from('todos')
-        .update({ completed })
+        .update({ is_completed: completed })
         .eq('id', id)
+        .eq('user_id', user.id)
 
     if (error) return { error: error.message }
+
+    // Add +10 Hustle Heat for completing a task!
+    if (completed) {
+        const { data: profile } = await supabase.from('profiles').select('hustle_heat').eq('id', user.id).single()
+        if (profile) {
+            await supabase.from('profiles').update({ hustle_heat: (profile.hustle_heat || 0) + 10 }).eq('id', user.id)
+        }
+    }
+
     revalidatePath('/dashboard')
     revalidatePath('/dashboard/tasks')
     return { success: true }
@@ -62,6 +82,7 @@ export async function deleteTodo(id: string) {
     const { error } = await supabase.from('todos').delete().eq('id', id)
 
     if (error) return { error: error.message }
-    revalidatePath('/dashboard/productivity')
+    revalidatePath('/dashboard')
+    revalidatePath('/dashboard/tasks')
     return { success: true }
 }

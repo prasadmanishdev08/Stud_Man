@@ -96,7 +96,7 @@ export default function CalendarPage() {
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight text-white font-funky flex items-center gap-3">
                         <CalendarIcon className="w-8 h-8 text-electric-blue" suppressHydrationWarning />
-                        Scholar Schedule
+                        ChronoX
                     </h1>
                     <p className="text-muted-foreground mt-1">
                         Manage your local reminders and view external syncs.

@@ -28,6 +28,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
 import Link from "next/link"
@@ -38,45 +39,51 @@ import { NavUser } from "@/components/nav-user"
 
 export function AppSidebar({ user }: { user: any }) {
   const pathname = usePathname()
+  const { setOpen, setOpenMobile, isMobile } = useSidebar()
 
   const navMain = [
     {
-      title: "Dashboard",
+      title: "CorePrime",
       url: "/dashboard",
       icon: LayoutDashboard,
     },
     {
-      title: "Academics",
+      title: "BookBeat",
       url: "/dashboard/academics",
       icon: BookOpen,
     },
     {
-      title: "Tech Profile",
+      title: "SkillSink",
       url: "/dashboard/tech",
       icon: SquareTerminal,
     },
     {
-      title: "Social Profile",
+      title: "CrewNet",
       url: "/dashboard/socials",
       icon: Share2,
     },
     {
-      title: "Jobs & Internships",
+      title: "Socio",
+      url: "/dashboard/social-space",
+      icon: Send,
+    },
+    {
+      title: "HireHub",
       url: "/dashboard/jobs",
       icon: Briefcase,
     },
     {
-      title: "Tasks & To-Do",
+      title: "teXsus",
       url: "/dashboard/tasks",
       icon: CheckSquare,
     },
     {
-      title: "Calendar",
+      title: "ChronoX",
       url: "/dashboard/calendar",
       icon: Calendar,
     },
     {
-      title: "Mail (Gmail)",
+      title: "Unibox+",
       url: "/dashboard/mail",
       icon: Mail,
     },
@@ -95,32 +102,32 @@ export function AppSidebar({ user }: { user: any }) {
     },
     {
       title: "Feedback",
-      url: "#",
+      url: "/dashboard/feedback",
       icon: Send,
     },
   ]
-
   return (
     <Sidebar collapsible="icon" suppressHydrationWarning>
-      <SidebarHeader>
-        <div className="flex items-center justify-between gap-2 px-2 py-1">
-          <div className="flex items-center gap-2">
-            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-              <Command className="size-4" suppressHydrationWarning />
-            </div>
-            <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
-              <span className="truncate font-bold font-funky text-xl tracking-tight bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">StudMan</span>
-              <span className="truncate text-xs text-muted-foreground font-medium uppercase tracking-wider">AI Manager</span>
-            </div>
-          </div>
-          <div className="group-data-[collapsible=icon]:hidden">
-            <ModeToggle />
-          </div>
+      <SidebarHeader className="pt-1 pb-0">
+        <style dangerouslySetInnerHTML={{__html: `
+            @keyframes neon-breathe {
+              0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 15px rgba(68,162,218,0.4)) brightness(1); opacity: 0.9; }
+              50% { transform: translateY(-8px) scale(1.35); filter: drop-shadow(0 0 60px rgba(68,162,218,1)) drop-shadow(0 0 25px rgba(68,162,218,0.8)) brightness(1.4); opacity: 1; }
+            }
+            .animate-logo { animation: neon-breathe 4s infinite ease-in-out; }
+        `}} />
+        <div className="flex flex-col items-center justify-center min-h-[135px] w-full -mt-2">
+            <img 
+                src="/logo.png" 
+                alt="StudMan Logo" 
+                className="w-24 h-24 object-contain group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:h-10 transition-all animate-logo" 
+                suppressHydrationWarning 
+            />
         </div>
       </SidebarHeader>
-      <SidebarContent className="gap-0 hidden md:flex">
+      <SidebarContent className="gap-0 -mt-2">
         <SidebarGroup>
-          <SidebarGroupLabel className="text-xs uppercase tracking-widest text-muted-foreground/50 font-bold mb-2 pt-4">Menu</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-sm uppercase tracking-widest text-muted-foreground/50 font-bold mb-2 pt-4">Menu</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-2">
               {navMain.map((item) => {
@@ -140,8 +147,8 @@ export function AppSidebar({ user }: { user: any }) {
                         `}
                     >
                       <Link href={item.url} className="flex items-center gap-3">
-                        <item.icon suppressHydrationWarning className={`!w-5 !h-5 transition-transform duration-300 ${isActive ? 'scale-110' : 'opacity-70 group-hover:opacity-100'}`} />
-                        <span className="text-base font-medium">{item.title}</span>
+                        <item.icon suppressHydrationWarning className={`!w-6 !h-6 transition-transform duration-300 ${isActive ? 'scale-110' : 'opacity-70 group-hover:opacity-100'}`} />
+                        <span className="text-2xl font-medium pt-1">{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -155,10 +162,10 @@ export function AppSidebar({ user }: { user: any }) {
             <SidebarMenu>
               {navSecondary.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild size="sm">
-                    <a href={item.url}>
-                      <item.icon suppressHydrationWarning />
-                      <span>{item.title}</span>
+                  <SidebarMenuButton asChild className="h-10">
+                    <a href={item.url} className="flex items-center gap-3 px-2">
+                      <item.icon suppressHydrationWarning className="!w-5 !h-5" />
+                      <span className="text-xl pt-1">{item.title}</span>
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

@@ -17,6 +17,12 @@ ture**
 - [ ] **Phase 4: Core Modules**
   - [ ] **Dashboard** (Overview of all metrics) <!-- id: 9 -->
   - [ ] **Academics Module** (GPA, Course tracking) <!-- id: 10 -->
+  - [/] Expand Academics Module <!-- id: 10.1 -->
+    - [ ] Create `notes` table in Supabase <!-- id: 10.1.1 -->
+    - [ ] Implement `SemesterDetail` page (`/dashboard/academics/[id]`) to show and add subjects (courses) <!-- id: 10.1.2 -->
+    - [ ] Implement `SubjectDetail` page (`/dashboard/academics/[semId]/[courseId]`) to show and add notes <!-- id: 10.1.3 -->
+    - [ ] Integrate Google Drive API for notes storage <!-- id: 10.1.4 -->
+    - [ ] Add interactive effects to new buttons <!-- id: 10.1.5 -->
   - [ ] **Tech Profile** (Skills, GitHub integration) <!-- id: 11 -->
   - [/] **Jobs & Internships** (Resume Intelligence & Opportunity Engine) <!-- id: 12 -->
     - [x] PoC: Basic Resume Upload & Gemini Scoring <!-- id: 12.0 -->

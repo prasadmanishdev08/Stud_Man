@@ -10,7 +10,7 @@ BEGIN
     -- For now, let's just make sure the 'completed' column is definitely there if the table exist
     IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'todos' AND column_name = 'completed') THEN
         ALTER TABLE todos ADD COLUMN completed BOOLEAN DEFAULT FALSE;
-    END IF;
+    END IF
 END $$;
 
 -- If table doesn't exist at all, create it

@@ -48,27 +48,27 @@ export function CourseList({ semesterId, courses, exams = [] }: { semesterId: st
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label htmlFor="code">Course Code</Label>
-                    <Input id="code" name="code" placeholder="CS101" required className="bg-white/5 border-white/10" />
+                  <Label htmlFor="code">Course Code</Label>
+                  <Input id="code" name="code" placeholder="CS101" required className="bg-white/5 border-white/10" />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="credits">Credits</Label>
-                    <Input id="credits" name="credits" type="number" min="1" max="10" defaultValue="3" required className="bg-white/5 border-white/10" />
+                  <Label htmlFor="credits">Credits</Label>
+                  <Input id="credits" name="credits" type="number" min="1" max="10" defaultValue="3" required className="bg-white/5 border-white/10" />
                 </div>
               </div>
-             
+
               <div className="space-y-2">
-                 <Label htmlFor="status">Status</Label>
-                 <Select name="status" defaultValue="Enrolled">
-                    <SelectTrigger className="bg-white/5 border-white/10">
-                        <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent className="bg-[#1A1A1A] border-white/10 text-white">
-                        <SelectItem value="Enrolled">Enrolled</SelectItem>
-                        <SelectItem value="Completed">Completed</SelectItem>
-                        <SelectItem value="Dropped">Dropped</SelectItem>
-                    </SelectContent>
-                 </Select>
+                <Label htmlFor="status">Status</Label>
+                <Select name="status" defaultValue="Enrolled">
+                  <SelectTrigger className="bg-white/5 border-white/10">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#1A1A1A] border-white/10 text-white">
+                    <SelectItem value="Enrolled">Enrolled</SelectItem>
+                    <SelectItem value="Completed">Completed</SelectItem>
+                    <SelectItem value="Dropped">Dropped</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               <Button type="submit" className="w-full bg-electric-blue text-white">Add Course</Button>
@@ -79,44 +79,44 @@ export function CourseList({ semesterId, courses, exams = [] }: { semesterId: st
 
       <div className="grid gap-4 md:grid-cols-2">
         {courses.map((course) => (
-           <GlassCard key={course.id} className="p-5 flex flex-col justify-between group hover:border-electric-blue/30 transition-all">
-                <div className="flex justify-between items-start">
-                    <div className="flex gap-3">
-                         <div className="p-2 bg-electric-blue/10 rounded-lg text-electric-blue h-fit">
-                             <Book className="w-5 h-5" />
-                         </div>
-                         <div>
-                            <h3 className="font-bold text-white text-lg leading-none mb-1">{course.name}</h3>
-                            <p className="text-sm text-muted-foreground">{course.code} • {course.credits} Credits</p>
-                         </div>
-                    </div>
-                    {/* @ts-ignore */}
-                    <form action={deleteCourse.bind(null, course.id)}>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                             <Trash2 className="w-4 h-4" />
-                        </Button>
-                    </form>
+          <GlassCard key={course.id} className="p-5 flex flex-col justify-between group hover:border-electric-blue/30 transition-all relative">
+            <Link href={`/dashboard/academics/${semesterId}/${course.id}`} className="absolute inset-0 z-10" />
+            <div className="flex justify-between items-start">
+              <div className="flex gap-3">
+                <div className="p-2 bg-electric-blue/10 rounded-lg text-electric-blue h-fit">
+                  <Book className="w-5 h-5" />
                 </div>
-                
-                <div className="mt-6 flex items-center justify-between text-sm">
-                    <div className={`px-2 py-0.5 rounded text-xs font-medium ${
-                        course.status === 'Completed' ? 'bg-green-500/20 text-green-400' : 
-                        course.status === 'Dropped' ? 'bg-red-500/20 text-red-400' : 
-                        'bg-blue-500/20 text-blue-400'
-                    }`}>
-                        {course.status}
-                    </div>
-                    <ExamManager course={course} exams={exams} />
+                <div>
+                  <h3 className="font-bold text-white text-lg leading-none mb-1">{course.name}</h3>
+                  <p className="text-sm text-muted-foreground">{course.code} • {course.credits} Credits</p>
                 </div>
-           </GlassCard>
+              </div>
+              {/* @ts-ignore */}
+              <form action={deleteCourse.bind(null, course.id)}>
+                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Trash2 className="w-4 h-4" />
+                </Button>
+              </form>
+            </div>
+
+            <div className="mt-6 flex items-center justify-between text-sm">
+              <div className={`px-2 py-0.5 rounded text-xs font-medium ${course.status === 'Completed' ? 'bg-green-500/20 text-green-400' :
+                  course.status === 'Dropped' ? 'bg-red-500/20 text-red-400' :
+                    'bg-blue-500/20 text-blue-400'
+                }`}>
+                {course.status}
+              </div>
+              <ExamManager course={course} exams={exams} />
+            </div>
+          </GlassCard>
         ))}
 
 
-         {courses.length === 0 && (
-            <div className="col-span-full text-center py-12 text-muted-foreground border border-dashed border-white/10 rounded-xl bg-white/5">
-                <GraduationCap className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                <p>No courses added. Start building your curriculum.</p>
-            </div>
+        {courses.length === 0 && (
+          <div className="col-span-full text-center py-12 text-muted-foreground border border-dashed border-white/10 rounded-xl bg-white/5">
+            <GraduationCap className="w-12 h-12 mx-auto mb-4 opacity-20" />
+            <p>No courses added. Start building your curriculum.</p>
+          </div>
         )}
       </div>
     </div>

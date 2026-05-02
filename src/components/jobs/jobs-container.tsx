@@ -11,7 +11,7 @@ export function JobsContainer({ initialApplications }: JobsContainerProps) {
     <div className="flex-1 h-full flex flex-col">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-3xl font-bold font-funky text-white">Jobs & Internships</h2>
+          <h2 className="text-3xl font-bold font-funky text-white">HireHub</h2>
           <p className="text-muted-foreground">Manage your applications and optimize your resume.</p>
         </div>
       </div>

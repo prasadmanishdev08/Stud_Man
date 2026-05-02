@@ -17,7 +17,7 @@ export function QuickTodo({ initialTodos }: { initialTodos: any[] }) {
         initialTodos,
         (state, { action, todo }: { action: 'toggle' | 'add' | 'delete', todo: any }) => {
             if (action === 'toggle') {
-                return state.map(t => t.id === todo.id ? { ...t, completed: !t.completed } : t)
+                return state.map(t => t.id === todo.id ? { ...t, is_completed: !t.is_completed } : t)
             }
             if (action === 'add') {
                 return [todo, ...state]
@@ -46,7 +46,7 @@ export function QuickTodo({ initialTodos }: { initialTodos: any[] }) {
         startTransition(async () => {
             addOptimisticTodo({
                 action: 'add',
-                todo: { id: tempId, title: newTodoTitle, completed: false, created_at: new Date().toISOString() }
+                todo: { id: tempId, title: newTodoTitle, is_completed: false, created_at: new Date().toISOString() }
             })
             const formData = new FormData()
             formData.append('title', newTodoTitle)
@@ -68,7 +68,7 @@ export function QuickTodo({ initialTodos }: { initialTodos: any[] }) {
         <GlassCard className="md:col-span-6 p-6 flex flex-col h-full bg-white/5 border-white/10" variant="glow">
             <div className="flex justify-between items-center mb-6">
                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                    Hustle List <span className="text-xs bg-electric-blue/20 text-electric-blue px-2 py-0.5 rounded-full font-bold">{optimisticTodos.filter(t => !t.completed).length} Pending</span>
+                    WorkStack <span className="text-xs bg-electric-blue/20 text-electric-blue px-2 py-0.5 rounded-full font-bold">{optimisticTodos.filter(t => !t.is_completed).length} Pending</span>
                 </h3>
                 <Link href="/dashboard/tasks" className="text-xs text-muted-foreground hover:text-white transition-colors flex items-center gap-1">
                     View All <ArrowRight className="w-3 h-3" />
@@ -105,17 +105,17 @@ export function QuickTodo({ initialTodos }: { initialTodos: any[] }) {
                     optimisticTodos.slice(0, 6).map((todo) => (
                         <div
                             key={todo.id}
-                            className={`flex items-center justify-between p-3 rounded-xl border transition-all ${todo.completed ? 'bg-white/2 border-transparent opacity-50' : 'bg-white/5 border-white/5 hover:border-white/10'
+                            className={`flex items-center justify-between p-3 rounded-xl border transition-all ${todo.is_completed ? 'bg-white/2 border-transparent opacity-50' : 'bg-white/5 border-white/5 hover:border-white/10'
                                 }`}
                         >
                             <div className="flex items-center gap-3 overflow-hidden">
                                 <button
-                                    onClick={() => handleToggle(todo.id, todo.completed)}
-                                    className={`flex-shrink-0 transition-colors ${todo.completed ? 'text-fresh-lime' : 'text-muted-foreground hover:text-white'}`}
+                                    onClick={() => handleToggle(todo.id, todo.is_completed)}
+                                    className={`flex-shrink-0 transition-colors ${todo.is_completed ? 'text-fresh-lime' : 'text-muted-foreground hover:text-white'}`}
                                 >
-                                    {todo.completed ? <CheckCircle2 className="w-5 h-5" /> : <Circle className="w-5 h-5" />}
+                                    {todo.is_completed ? <CheckCircle2 className="w-5 h-5" /> : <Circle className="w-5 h-5" />}
                                 </button>
-                                <span className={`text-sm font-medium truncate ${todo.completed ? 'line-through text-muted-foreground' : 'text-white'}`}>
+                                <span className={`text-sm font-medium truncate ${todo.is_completed ? 'line-through text-muted-foreground' : 'text-white'}`}>
                                     {todo.title}
                                 </span>
                             </div>

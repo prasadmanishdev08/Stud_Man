@@ -30,14 +30,13 @@ export async function addSkill(formData: FormData) {
 
     const name = formData.get('name') as string
     const category = formData.get('category') as string
-    const level = formData.get('level') as string
+    const proficiency = parseInt(formData.get('proficiency') as string) || 10
 
     const { error } = await supabase.from('skills').insert({
         user_id: user.id,
         name,
         category,
-        level,
-        verified: false // defaulting to false
+        proficiency
     })
 
     if (error) return { error: error.message }
@@ -52,6 +51,23 @@ export async function deleteSkill(skillId: string) {
     revalidatePath('/dashboard/tech')
     return { success: true }
 }
+
+export async function updateSkill(skillId: string, proficiency: number) {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return { error: 'Unauthorized' }
+
+    const { error } = await supabase
+        .from('skills')
+        .update({ proficiency })
+        .eq('id', skillId)
+        .eq('user_id', user.id)
+
+    if (error) return { error: error.message }
+    revalidatePath('/dashboard/tech')
+    return { success: true }
+}
+
 
 // --- Projects ---
 
@@ -75,7 +91,7 @@ export async function addProject(formData: FormData) {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return { error: 'Unauthorized' }
 
-    const name = formData.get('name') as string
+    const title = formData.get('name') as string
     const description = formData.get('description') as string
     const techStack = (formData.get('tech_stack') as string).split(',').map(s => s.trim())
     const githubUrl = formData.get('github_url') as string
@@ -83,11 +99,11 @@ export async function addProject(formData: FormData) {
 
     const { error } = await supabase.from('projects').insert({
         user_id: user.id,
-        name,
+        title,
         description,
-        tech_stack: techStack,
-        github_url: githubUrl || null,
-        live_url: liveUrl || null
+        technologies: techStack,
+        repo_url: githubUrl || null,
+        demo_url: liveUrl || null
     })
 
     if (error) return { error: error.message }

@@ -136,10 +136,23 @@
 }
 
 @layer base {
+  html {
+    font-size: 22px;
+  }
+  
   * {
     @apply border-border;
+    font-family: 'Chiller', sans-serif !important;
   }
+  
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Global Interactive Effects */
+  button, 
+  [role="button"],
+  .interactive {
+    @apply cursor-pointer transition-transform active:scale-95;
   }
 }

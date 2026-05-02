@@ -8,7 +8,7 @@ import { createClient } from '@/lib/supabase/server'
 export async function getSemesters() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  
+
   if (!user) return []
 
   const { data, error } = await supabase
@@ -20,6 +20,22 @@ export async function getSemesters() {
   if (error) {
     console.error('Error fetching semesters:', error)
     return []
+  }
+
+  return data
+}
+
+export async function getSemester(id: string) {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('semesters')
+    .select('*')
+    .eq('id', id)
+    .single()
+
+  if (error) {
+    console.error('Error fetching semester:', error)
+    return null
   }
 
   return data
@@ -51,19 +67,19 @@ export async function createSemester(formData: FormData) {
 }
 
 export async function deleteSemester(semesterId: string) {
-    const supabase = await createClient()
-    const { error } = await supabase.from('semesters').delete().eq('id', semesterId)
-    
-    if (error) return { error: error.message }
-    revalidatePath('/dashboard/academics')
-    return { success: true }
+  const supabase = await createClient()
+  const { error } = await supabase.from('semesters').delete().eq('id', semesterId)
+
+  if (error) return { error: error.message }
+  revalidatePath('/dashboard/academics')
+  return { success: true }
 }
 
 // --- Courses ---
 
 export async function getCourses(semesterId: string) {
   const supabase = await createClient()
-  
+
   const { data, error } = await supabase
     .from('courses')
     .select('*')
@@ -73,6 +89,22 @@ export async function getCourses(semesterId: string) {
   if (error) {
     console.error('Error fetching courses:', error)
     return []
+  }
+
+  return data
+}
+
+export async function getCourse(id: string) {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('courses')
+    .select('*')
+    .eq('id', id)
+    .single()
+
+  if (error) {
+    console.error('Error fetching course:', error)
+    return null
   }
 
   return data
@@ -103,18 +135,18 @@ export async function createCourse(semesterId: string, formData: FormData) {
     })
 
   if (error) return { error: error.message }
-  
+
   revalidatePath('/dashboard/academics')
   return { success: true }
 }
 
 export async function deleteCourse(courseId: string) {
-    const supabase = await createClient()
-    const { error } = await supabase.from('courses').delete().eq('id', courseId)
-    
-    if (error) return { error: error.message }
-    revalidatePath('/dashboard/academics')
-    return { success: true }
+  const supabase = await createClient()
+  const { error } = await supabase.from('courses').delete().eq('id', courseId)
+
+  if (error) return { error: error.message }
+  revalidatePath('/dashboard/academics')
+  return { success: true }
 }
 
 // --- Exams ---
@@ -157,16 +189,16 @@ export async function createExam(courseId: string, formData: FormData) {
 }
 
 export async function deleteExam(examId: string) {
-    const supabase = await createClient()
-    const { error } = await supabase.from('exams').delete().eq('id', examId)
-    if (error) return { error: error.message }
-    revalidatePath('/dashboard/academics')
-    return { success: true }
+  const supabase = await createClient()
+  const { error } = await supabase.from('exams').delete().eq('id', examId)
+  if (error) return { error: error.message }
+  revalidatePath('/dashboard/academics')
+  return { success: true }
 }
 
 export async function getExamsForSemester(semesterId: string) {
   const supabase = await createClient()
-  
+
   // First get course IDs for this semester
   const { data: courses } = await supabase
     .from('courses')
@@ -174,7 +206,7 @@ export async function getExamsForSemester(semesterId: string) {
     .eq('semester_id', semesterId)
 
   if (!courses || courses.length === 0) return []
-  
+
   const courseIds = courses.map(c => c.id)
 
   const { data, error } = await supabase
@@ -190,3 +222,56 @@ export async function getExamsForSemester(semesterId: string) {
   return data
 }
 
+
+// --- Notes ---
+
+export async function getNotes(courseId: string) {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('notes')
+    .select('*')
+    .eq('course_id', courseId)
+    .order('created_at', { ascending: false })
+
+  if (error) {
+    console.error('Error fetching notes:', error)
+    return []
+  }
+  return data
+}
+
+export async function createNote(course_id: string, formData: FormData) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const title = formData.get('title') as string
+  const file_url = formData.get('file_url') as string
+  const file_name = formData.get('file_name') as string
+  const file_type = formData.get('file_type') as string
+  const file_size = parseInt(formData.get('file_size') as string)
+
+  const { error } = await supabase
+    .from('notes')
+    .insert({
+      user_id: user.id,
+      course_id,
+      title,
+      file_url,
+      file_name,
+      file_type,
+      file_size
+    })
+
+  if (error) return { error: error.message }
+  revalidatePath('/dashboard/academics')
+  return { success: true }
+}
+
+export async function deleteNote(noteId: string) {
+  const supabase = await createClient()
+  const { error } = await supabase.from('notes').delete().eq('id', noteId)
+  if (error) return { error: error.message }
+  revalidatePath('/dashboard/academics')
+  return { success: true }
+}

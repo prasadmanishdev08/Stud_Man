@@ -14,6 +14,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
+import Link from 'next/link'
 
 export function SemesterList({ semesters, children }: { semesters: any[], children?: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -26,7 +27,7 @@ export function SemesterList({ semesters, children }: { semesters: any[], childr
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold tracking-tight">Academics</h2>
+        <h2 className="text-3xl font-bold tracking-tight">BookBeat</h2>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
             <Button>
@@ -60,23 +61,23 @@ export function SemesterList({ semesters, children }: { semesters: any[], childr
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {semesters.map((semester) => (
-          <Card key={semester.id} className="relative overflow-hidden hover:bg-muted/50 transition-colors">
-            <a href={`/dashboard/academics/${semester.id}`} className="absolute inset-0 z-10" />
-             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <Card key={semester.id} className="relative overflow-hidden hover:bg-muted/50 transition-colors group">
+            <Link href={`/dashboard/academics/${semester.id}`} className="absolute inset-0 z-10" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-xl font-medium">
                 {semester.name}
               </CardTitle>
-              <Button 
-                variant="ghost" 
-                size="icon" 
+              <Button
+                variant="ghost"
+                size="icon"
                 className="h-8 w-8 text-muted-foreground hover:text-destructive z-20 relative"
                 onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    deleteSemester(semester.id);
+                  e.preventDefault();
+                  e.stopPropagation();
+                  deleteSemester(semester.id);
                 }}
               >
-                  <Trash2 className="h-4 w-4" />
+                <Trash2 className="h-4 w-4" />
               </Button>
             </CardHeader>
             <CardContent>
@@ -85,16 +86,16 @@ export function SemesterList({ semesters, children }: { semesters: any[], childr
               </div>
               {/* We will inject the Courses Table component here later or pass it as children/prop logic */}
               <div className="text-sm font-medium">
-                 {/* Placeholder for courses summary */}
-                 View courses details inside.
+                {/* Placeholder for courses summary */}
+                View courses details inside.
               </div>
             </CardContent>
           </Card>
         ))}
         {semesters.length === 0 && (
-            <div className="col-span-full text-center p-8 text-muted-foreground border border-dashed rounded-lg">
-                No semesters found. Add one to get started.
-            </div>
+          <div className="col-span-full text-center p-8 text-muted-foreground border border-dashed rounded-lg">
+            No semesters found. Add one to get started.
+          </div>
         )}
       </div>
     </div>
